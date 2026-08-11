@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color tokens */
+  --color-carbon: #09131C;
+  --color-limestone: #F4F5F6;
+  --color-white: #FFFFFF;
+  --color-concrete: #E1E3E8;
+  --color-bronze: #B38D5C;
+  --color-olive: #1A2E3D;
+  --color-slate: #424C55;
+
+  /* Font families */
+  --font-outfit: var(--font-outfit);
+  --font-inter: var(--font-inter);
+  --font-playfair: var(--font-playfair);
+
+  /* Fluid type scale — scales smoothly 375→1440px */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl: clamp(2.25rem, 1.5rem + 3vw, 3rem);
+  --text-4xl--line-height: 1.1;
+  --text-5xl: clamp(3rem, 2rem + 4vw, 3.75rem);
+  --text-5xl--line-height: 1.05;
+  --text-6xl: clamp(3.5rem, 2rem + 6vw, 4.5rem);
+  --text-6xl--line-height: 1;
+  --text-7xl: clamp(4rem, 2.5rem + 8vw, 5.5rem);
+  --text-7xl--line-height: 1;
+  --text-8xl: clamp(4.5rem, 3rem + 10vw, 6.5rem);
+  --text-8xl--line-height: 0.95;
+
+  /* Section rhythm tokens */
+  --section-py: clamp(4rem, 3rem + 5vw, 7rem);
+  --section-py-lg: clamp(5rem, 4rem + 6vw, 8.5rem);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-limestone text-slate font-inter antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-outfit text-carbon tracking-tight;
+  }
+
+  /* Standardized focus-visible rings site-wide */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-bronze ring-offset-2 ring-offset-limestone;
+  }
+
+  /* Dark-section focus ring offset */
+  .bg-carbon *:focus-visible,
+  [class*="bg-[#"]:focus-visible {
+    @apply ring-offset-carbon;
+  }
+}
+
+@layer utilities {
+  /* Film-grain noise overlay — premium print texture (2-4% opacity) */
+  .film-grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Soft premium shadow */
+  .shadow-premium {
+    box-shadow: 0 24px 60px -20px rgba(9, 19, 28, 0.15), 0 8px 24px -12px rgba(9, 19, 28, 0.08);
+  }
+
+  .shadow-premium-lg {
+    box-shadow: 0 40px 80px -24px rgba(9, 19, 28, 0.2), 0 12px 32px -16px rgba(9, 19, 28, 0.1);
+  }
+
+  /* Bronze hairline divider */
+  .bronze-hairline {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(179, 141, 92, 0.4), transparent);
+  }
+
+  /* Reduced-motion: disable heavy animations */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
